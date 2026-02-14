@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Always & Forever • For My Love</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+        
+        :root {
+            --heart-color: #ff4d94;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #1a0f2e 0%, #4a1d4a 50%, #2a1b3d 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2.5rem;
+            color: var(--heart-color);
+            opacity: 0.9;
+            animation: floatHeart 12s linear infinite;
+            text-shadow: 0 0 20px rgba(255, 77, 148, 0.6);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .polaroid {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .polaroid:hover {
+            transform: scale(1.08) rotate(3deg);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 40px rgb(255 77 148 / 0.6),
+                         0 0 80px rgb(255 77 148 / 0.4);
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none z-50"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-gradient-to-br from-pink-500 to-purple-500 rounded-2xl flex items-center justify-center text-2xl">❤️</div>
+                <span class="text-2xl font-bold title-font tracking-tighter">Always &amp; Forever</span>
+            </div>
+            <div class="flex items-center gap-8 text-sm font-medium">
+                <a href="#photos" class="hover:text-pink-400 transition-colors">Our Moments</a>
+                <a href="#song" class="hover:text-pink-400 transition-colors">Our Song</a>
+                <a href="#letter" class="hover:text-pink-400 transition-colors">My Letter</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-bg min-h-screen flex items-center relative">
+        <div class="absolute inset-0 bg-[radial-gradient(at_center,#ffffff05_0%,transparent_70%)]"></div>
+        
+        <!-- Left Photo -->
+        <div class="absolute left-10 top-32 hidden lg:block">
+            <div class="polaroid w-64 bg-white p-4 shadow-2xl rotate-[-8deg]">
+                <img id="hero-photo1" src="./images/us1.jpg" alt="Us" 
+                     class="w-full h-64 object-cover border-8 border-white shadow-inner">
+                <div class="text-center mt-4">
+                    <p class="text-black text-sm font-medium">The night we became us ❤️</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Photo -->
+        <div class="absolute right-10 bottom-32 hidden lg:block">
+            <div class="polaroid w-72 bg-white p-4 shadow-2xl rotate-[6deg]">
+                <img id="hero-photo2" src="./images/us2.jpg" alt="Us" 
+                     class="w-full h-80 object-cover border-8 border-white shadow-inner">
+                <div class="text-center mt-4">
+                    <p class="text-black text-sm font-medium">You + Me = Forever</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto text-center px-6 relative z-10 pt-20">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-6 py-2 rounded-full mb-8 border border-white/20">
+                <span class="text-pink-400 text-2xl">💖</span>
+                <span class="uppercase tracking-[4px] text-xs font-semibold">14 February 2026</span>
+            </div>
+            
+            <h1 class="text-7xl md:text-8xl title-font font-bold leading-none mb-6 glow-text">
+                Happy Valentine's Day,<br>
+                <span class="bg-gradient-to-r from-pink-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">My Everything</span>
+            </h1>
+            
+            <p class="text-2xl text-pink-200 max-w-md mx-auto mb-12 font-light">
+                You are my favorite hello and my hardest goodbye.<br>
+                Today, tomorrow, and always.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <button onclick="startLoveJourney()" 
+                        class="group bg-white text-black px-10 py-6 rounded-3xl font-semibold text-xl flex items-center gap-4 hover:scale-105 transition-all active:scale-95">
+                    <span>Open My Heart For You</span>
+                    <span class="text-3xl group-active:rotate-12 transition-transform">💌</span>
+                </button>
+                
+                <button onclick="playSong()" 
+                        class="group border-2 border-white/50 hover:border-pink-400 px-10 py-6 rounded-3xl font-semibold text-xl flex items-center gap-4 transition-all">
+                    <i class="fa-solid fa-play"></i>
+                    <span>Play Our Song</span>
+                </button>
+            </div>
+
+            <div class="mt-20 text-xs uppercase tracking-widest text-white/40 flex items-center justify-center gap-8">
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 bg-pink-500 rounded-full animate-pulse"></div>
+                    MADE WITH PURE LOVE
+                </div>
+                <div>FOR YOU ONLY</div>
+            </div>
+        </div>
+
+        <!-- Scroll prompt -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center text-white/40 text-xs tracking-widest">
+            <div class="mb-2">SCROLL FOR MORE LOVE</div>
+            <div class="w-px h-12 bg-gradient-to-b from-transparent via-white/30 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- PHOTOS SECTION -->
+    <section id="photos" class="py-24 bg-zinc-950">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-3 text-pink-400 mb-4">
+                    <div class="h-px w-12 bg-pink-400"></div>
+                    <span class="uppercase text-sm tracking-[3px] font-medium">Our Little World</span>
+                    <div class="h-px w-12 bg-pink-400"></div>
+                </div>
+                <h2 class="text-5xl title-font font-bold">Moments That Feel Like Eternity</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Photo 1 -->
+                <div class="polaroid group bg-white p-6 shadow-2xl mx-auto max-w-md">
+                    <div class="overflow-hidden">
+                        <img src="./images/us1.jpg" alt="Our first photo" 
+                             class="w-full h-[420px] object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="mt-6 text-center">
+                        <p class="text-black text-xl font-medium">The night everything changed</p>
+                        <p class="text-zinc-500 text-sm mt-1">When I knew you were my forever</p>
+                    </div>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="polaroid group bg-white p-6 shadow-2xl mx-auto max-w-md">
+                    <div class="overflow-hidden">
+                        <img src="./images/us2.jpg" alt="Our second photo" 
+                             class="w-full h-[420px] object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="mt-6 text-center">
+                        <p class="text-black text-xl font-medium">Just you looking at me like that</p>
+                        <p class="text-zinc-500 text-sm mt-1">My favorite view in the world</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-16">
+                <div onclick="showMoreLove()" 
+                     class="inline-flex items-center gap-3 text-sm uppercase tracking-widest cursor-pointer group">
+                    <span class="group-hover:text-pink-400 transition-colors">There's so much more I want to show you</span>
+                    <span class="text-2xl transition-transform group-hover:rotate-45">→</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SONG SECTION -->
+    <section id="song" class="py-24 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-zinc-900/70 backdrop-blur-xl rounded-3xl p-12 border border-white/10">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="flex-1">
+                        <div class="text-pink-400 text-sm uppercase tracking-widest mb-2">Our Song • Right Now</div>
+                        <h3 class="text-6xl title-font font-bold leading-none mb-3">Always</h3>
+                        <p class="text-2xl text-zinc-400">Isak Danielson</p>
+                        
+                        <div class="mt-10 space-y-6 text-zinc-300">
+                            <p class="italic">"You put your hands under my jacket... They're cold as hell, but I'ma let you anyway..."</p>
+                            <p class="text-sm text-zinc-400">This song feels like us. The way you look at me. The way I can't stop smiling when you're near.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Spotify Player -->
+                    <div class="flex-1 w-full">
+                        <div id="spotify-container" class="bg-black rounded-2xl p-2 shadow-inner">
+                            <iframe id="spotify-player" 
+                                    style="border-radius: 12px;"
+                                    src="https://open.spotify.com/embed/track/1FCQLXqwkKiqXNVAos5j2B?utm_source=generator"
+                                    width="100%" 
+                                    height="352" 
+                                    frameborder="0" 
+                                    allowfullscreen=""
+                                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOVE LETTER -->
+    <section id="letter" class="py-32 bg-gradient-to-b from-zinc-950 to-black">
+        <div class="max-w-2xl mx-auto px-6">
+            <div class="message-card rounded-3xl p-16 border border-white/10 relative">
+                <!-- Decorative hearts -->
+                <div class="absolute -top-6 -right-6 text-6xl opacity-20">💕</div>
+                <div class="absolute -bottom-8 -left-8 text-7xl opacity-20 rotate-12">❤️</div>
+                
+                <div class="text-pink-300 text-xs tracking-[4px] uppercase mb-8 flex items-center gap-4">
+                    <div class="flex-1 h-px bg-gradient-to-r from-transparent via-pink-300 to-pink-300"></div>
+                    A LETTER FROM MY HEART
+                    <div class="flex-1 h-px bg-gradient-to-r from-pink-300 via-pink-300 to-transparent"></div>
+                </div>
+                
+                <div class="prose prose-invert max-w-none text-lg leading-relaxed">
+                    <p class="mb-6">My dearest love,</p>
+                    
+                    <p class="mb-6">From the very first time I saw your smile, I knew my life would never be the same. You walked into my world and painted every single day in the most beautiful colors.</p>
+                    
+                    <p class="mb-6">You are my safe place, my biggest cheerleader, my softest landing, and my wildest dream all at once. When I'm with you, time stops. The world disappears. It's just you and me and this insane, beautiful love.</p>
+                    
+                    <p class="mb-6">Thank you for choosing me every single day. Thank you for the late night talks, the silly laughs, the tight hugs, and the way you look at me like I'm your whole world too.</p>
+                    
+                    <p class="mb-10">Today, on Valentine's Day, I don't just want to say "I love you". I want to promise you that I'll keep choosing you, every single day, for the rest of our lives.</p>
+                    
+                    <div class="border-l-4 border-pink-400 pl-8 text-xl italic text-pink-200">
+                        You are my always.<br>
+                        You are my forever.
+                    </div>
+                </div>
+                
+                <div class="mt-16 flex items-center gap-6">
+                    <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-purple-500 rounded-2xl flex items-center justify-center text-3xl">❤️</div>
+                    <div>
+                        <div class="font-semibold text-2xl">Sriparna</div>
+                        <div class="text-pink-400 text-sm">Yours completely • 14.02.2026</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL SECTION -->
+    <section class="py-24 bg-black relative">
+        <div class="max-w-md mx-auto text-center px-6">
+            <div class="text-8xl mb-8">💍</div>
+            <h2 class="text-5xl title-font font-bold mb-6 leading-none">Will you be my Valentine...</h2>
+            <h2 class="text-5xl title-font font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400">...for the rest of our lives?</h2>
+            
+            <div onclick="yesForever()" 
+                 class="mt-16 bg-gradient-to-r from-pink-500 to-purple-500 text-white text-2xl font-semibold py-8 px-16 rounded-3xl cursor-pointer hover:scale-110 active:scale-95 transition-all inline-block shadow-2xl shadow-pink-500/50">
+                YES, A THOUSAND TIMES YES ❤️
+            </div>
+            
+            <p class="mt-12 text-zinc-400 text-sm">Click it. I dare you. 💕</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10 text-center text-xs text-white/30">
+        Made with endless love by Sriparna for the girl who owns my heart • 2026
+    </footer>
+
+    <script>
+        // Tailwind script already included via CDN
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['❤️', '💖', '💗', '💘', '💝'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 8 + 10) + 's';
+            heart.style.fontSize = (Math.random() * 1.8 + 2) + 'rem';
+            heart.style.opacity = Math.random() * 0.7 + 0.5;
+            document.getElementById('hearts-container').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 18000);
+        }
+        
+        // Start floating hearts
+        function startHearts() {
+            setInterval(() => {
+                if (Math.random() > 0.3) createHeart();
+            }, 180);
+            
+            // Initial burst
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => createHeart(), i * 80);
+            }
+        }
+        
+        // Play song
+        function playSong() {
+            const player = document.getElementById('spotify-player');
+            player.src = "https://open.spotify.com/embed/track/1FCQLXqwkKiqXNVAos5j2B?utm_source=generator&autoplay=true";
+            
+            // Scroll to song section
+            document.getElementById('song').scrollIntoView({ behavior: 'smooth' });
+            
+            // Little celebration
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => createHeart(), i * 60);
+            }
+        }
+        
+        // Start the love journey
+        function startLoveJourney() {
+            document.getElementById('photos').scrollIntoView({ behavior: 'smooth' });
+            
+            // Confetti hearts
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => createHeart(), i * 30);
+            }
+        }
+        
+        // Yes forever button
+        function yesForever() {
+            const messages = [
+                "I KNEW YOU'D SAY YES!!! 💍",
+                "You just made me the happiest man alive ❤️",
+                "Forever starts right now, my love ✨",
+                "I love you more than all the stars in the sky 🌌"
+            ];
+            
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            
+            const notif = document.createElement('div');
+            notif.style.position = 'fixed';
+            notif.style.top = '50%';
+            notif.style.left = '50%';
+            notif.style.transform = 'translate(-50%, -50%)';
+            notif.style.background = 'linear-gradient(90deg, #ec4899, #a855f7)';
+            notif.style.color = 'white';
+            notif.style.padding = '24px 48px';
+            notif.style.borderRadius = '9999px';
+            notif.style.fontSize = '28px';
+            notif.style.fontWeight = '700';
+            notif.style.boxShadow = '0 0 80px rgba(236, 72, 153, 0.8)';
+            notif.style.zIndex = '9999';
+            notif.style.whiteSpace = 'nowrap';
+            notif.textContent = randomMsg;
+            document.body.appendChild(notif);
+            
+            // Explosion of hearts
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => createHeart(), i * 15);
+            }
+            
+            setTimeout(() => {
+                notif.style.transition = 'all 0.6s';
+                notif.style.opacity = '0';
+                notif.style.transform = 'translate(-50%, -80%) scale(0.6)';
+                
+                setTimeout(() => notif.remove(), 800);
+            }, 2200);
+        }
+        
+        function showMoreLove() {
+            alert("There's so much more love coming your way every single day, baby ❤️\n\nI can't wait to spend forever with you.");
+        }
+        
+        // Initialize everything
+        window.onload = function() {
+            startHearts();
+            
+            // Preload images (in case)
+            const img1 = new Image();
+            img1.src = './images/us1.jpg';
+            const img2 = new Image();
+            img2.src = './images/us2.jpg';
+            
+            // Keyboard easter egg
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'l' || e.key === 'L') {
+                    createHeart();
+                    createHeart();
+                    createHeart();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
